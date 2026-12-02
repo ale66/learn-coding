@@ -17,6 +17,10 @@ execute:
 
 # The Law of Large Numbers
 
+![](./imgs/die.png)
+
+---
+
 ## Goals
 
 A short refresher from Stats, then 
@@ -29,9 +33,13 @@ A short refresher from Stats, then
 
 ## Refresher
 
-Consider the experiment of trowing a fair die.
+Consider the experiment of rolling/throwing a die 
+
+Each throw is a *trial.* A run is a sequence of trials 
 
 **average:** calculated over realised values
+
+$\hat{X_i}$ is the average of the first $i$ trials 
 
 ```{python}
 mysamples = [3, 1, 4, 2, 2, 6]
@@ -49,6 +57,7 @@ The **true mean** is calculated *in principle* by looking at all potential outco
 
 $\mu = \frac{1+2+3+4+5+6}{6} = 3.5$
 
+
 ---
 
 ## The Law of Large Numbers
@@ -56,6 +65,8 @@ $\mu = \frac{1+2+3+4+5+6}{6} = 3.5$
 Repeat the same random experiment many times and keep the **average** of the results.
 
 > The more repetitions, the closer the average gets to the **true mean** $\mu$.
+>
+> $\hat{X_i} \longrightarrow \mu$
 
 . . .
 
@@ -125,7 +136,7 @@ plt.show()
 
 ---
 
-## iii) For reference: Numpy + Pandas {.smaller}
+## For reference: Numpy + Pandas {.smaller}
 
 ```{python}
 #| echo: true
@@ -149,7 +160,9 @@ df["average"].plot(xlabel="Number of rolls", ylabel="Average thus far")
 ```
 
 
-# Experiments with a probabilistic aspect
+# A Model Experiment
+
+![](./imgs/die.png)
 
 ---
 

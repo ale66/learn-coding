@@ -219,7 +219,7 @@ ale66
 <section id="the-law-of-large-numbers" class="title-slide slide level1 center">
 <h1>The Law of Large Numbers</h1>
 
-</section>
+<img data-src="./imgs/die.png" class="r-stretch"></section>
 <section id="goals" class="slide level2">
 <h2>Goals</h2>
 <p>A short refresher from Stats, then</p>
@@ -230,9 +230,11 @@ ale66
 </section>
 <section id="refresher" class="slide level2">
 <h2>Refresher</h2>
-<p>Consider the experiment of trowing a fair die.</p>
+<p>Consider the experiment of rolling/throwing a die</p>
+<p>Each throw is a <em>trial.</em> A run is a sequence of trials</p>
 <p><strong>average:</strong> calculated over realised values</p>
-<div id="d1ca27d6" class="cell" data-execution_count="1">
+<p><span class="math inline">\(\hat{X_i}\)</span> is the average of the first <span class="math inline">\(i\)</span> trials</p>
+<div id="a560b7c7" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a>mysamples <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">6</span>]</span>
 <span id="cb1-2"><a href="" aria-label="2"></a></span>
 <span id="cb1-3"><a href="" aria-label="3"></a>l <span class="op">=</span> <span class="bu">len</span>(mysamples)</span>
@@ -255,6 +257,7 @@ ale66
 <p>Repeat the same random experiment many times and keep the <strong>average</strong> of the results.</p>
 <blockquote>
 <p>The more repetitions, the closer the average gets to the <strong>true mean</strong> <span class="math inline">\(\mu\)</span>.</p>
+<p><span class="math inline">\(\hat{X_i} \longrightarrow \mu\)</span></p>
 </blockquote>
 <div class="fragment">
 <p>Let’s verify the law for Python’s random dice, with visualisation.</p>
@@ -276,7 +279,7 @@ ale66
 </section>
 <section class="slide level2">
 
-<div id="af6ee348" class="cell" data-execution_count="2">
+<div id="b834a5f1" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="im">import</span> random</span>
 <span id="cb3-2"><a href="" aria-label="2"></a></span>
 <span id="cb3-3"><a href="" aria-label="3"></a>N <span class="op">=</span> <span class="dv">1000</span></span>
@@ -292,17 +295,17 @@ ale66
 <span id="cb3-13"><a href="" aria-label="13"></a>    averages.append(total_so_far <span class="op">/</span> (i<span class="op">+</span><span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment">
-<div id="66693f3f" class="cell" data-execution_count="3">
+<div id="3884d332" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a><span class="bu">print</span>(averages[<span class="dv">0</span>], averages[<span class="dv">99</span>], averages[<span class="dv">999</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>2.0 3.48 3.537</code></pre>
+<pre><code>1.0 3.58 3.573</code></pre>
 </div>
 </div>
 </div>
 </section>
 <section id="ii-visualisation" class="slide level2">
 <h2>ii) Visualisation</h2>
-<div id="6be098e2" class="cell" data-execution_count="4">
+<div id="600eeb7a" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb6-2"><a href="" aria-label="2"></a></span>
 <span id="cb6-3"><a href="" aria-label="3"></a>plt.plot(averages)</span>
@@ -319,9 +322,9 @@ ale66
 </div>
 </div>
 </section>
-<section id="iii-for-reference-numpy-pandas" class="slide level2 smaller">
-<h2>iii) For reference: Numpy + Pandas</h2>
-<div id="3e04fabb" class="cell" data-execution_count="5">
+<section id="for-reference-numpy-pandas" class="slide level2 smaller">
+<h2>For reference: Numpy + Pandas</h2>
+<div id="c9bae183" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb7-2"><a href="" aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb7-3"><a href="" aria-label="3"></a></span>
@@ -330,7 +333,7 @@ ale66
 <span id="cb7-6"><a href="" aria-label="6"></a>df <span class="op">=</span> pd.DataFrame({<span class="st">"roll"</span>: rolls})</span>
 <span id="cb7-7"><a href="" aria-label="7"></a></span>
 <span id="cb7-8"><a href="" aria-label="8"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="65">
+<div class="cell-output cell-output-display" data-execution_count="55">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -356,23 +359,23 @@ ale66
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
-<td>1</td>
+<td>3</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
-<td>2</td>
+<td>1</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
-<td>4</td>
+<td>1</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
-<td>4</td>
+<td>1</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
-<td>1</td>
+<td>6</td>
 </tr>
 </tbody>
 </table>
@@ -383,7 +386,7 @@ ale66
 </section>
 <section class="slide level2">
 
-<div id="751a2b58" class="cell" data-execution_count="6">
+<div id="9e50b47a" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="" aria-label="1"></a>df[<span class="st">"average"</span>] <span class="op">=</span> df[<span class="st">"roll"</span>].expanding().mean() <span class="co">#  computes the running average in one step!</span></span>
 <span id="cb8-2"><a href="" aria-label="2"></a></span>
 <span id="cb8-3"><a href="" aria-label="3"></a>df[<span class="st">"average"</span>].plot(xlabel<span class="op">=</span><span class="st">"Number of rolls"</span>, ylabel<span class="op">=</span><span class="st">"Average thus far"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -397,10 +400,10 @@ ale66
 </div>
 </section></section>
 <section>
-<section id="experiments-with-a-probabilistic-aspect" class="title-slide slide level1 center">
-<h1>Experiments with a probabilistic aspect</h1>
+<section id="a-model-experiment" class="title-slide slide level1 center">
+<h1>A Model Experiment</h1>
 
-</section>
+<img data-src="./imgs/die.png" class="r-stretch"></section>
 <section class="slide level2">
 
 <p>A second-level application of the LLN law:</p>
@@ -412,7 +415,7 @@ ale66
 </section>
 <section id="pure-python-a-list-of-lists-approach" class="slide level2">
 <h2>Pure Python: a list-of-lists approach</h2>
-<div id="212ad42d" class="cell" data-execution_count="7">
+<div id="d2159c11" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-label="1"></a><span class="im">import</span> random</span>
 <span id="cb9-2"><a href="" aria-label="2"></a></span>
 <span id="cb9-3"><a href="" aria-label="3"></a>K <span class="op">=</span> <span class="dv">10</span></span>
@@ -435,7 +438,7 @@ ale66
 </section>
 <section class="slide level2">
 
-<div id="bc9af27e" class="cell" data-execution_count="8">
+<div id="fbc96d6e" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="" aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb10-2"><a href="" aria-label="2"></a></span>
 <span id="cb10-3"><a href="" aria-label="3"></a><span class="cf">for</span> run <span class="kw">in</span> experiments:</span>
@@ -456,7 +459,7 @@ ale66
 </section>
 <section id="for-reference-the-numpypandas-version" class="slide level2">
 <h2>For reference: the Numpy+Pandas version</h2>
-<div id="a0c66037" class="cell" data-execution_count="9">
+<div id="168797eb" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb11-2"><a href="" aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb11-3"><a href="" aria-label="3"></a></span>
@@ -465,7 +468,7 @@ ale66
 <span id="cb11-6"><a href="" aria-label="6"></a>df <span class="op">=</span> pd.DataFrame(all_runs, columns<span class="op">=</span>[<span class="ss">f"Run </span><span class="sc">{</span>k<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(K)]) <span class="co"># col. labels</span></span>
 <span id="cb11-7"><a href="" aria-label="7"></a></span>
 <span id="cb11-8"><a href="" aria-label="8"></a>df.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="69">
+<div class="cell-output cell-output-display" data-execution_count="59">
 <div>
 <style scoped="">
     .dataframe tbody tr th:only-of-type {
@@ -500,41 +503,41 @@ ale66
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
-<td>6</td>
-<td>6</td>
-<td>5</td>
-<td>5</td>
-<td>5</td>
 <td>4</td>
-<td>2</td>
 <td>5</td>
 <td>3</td>
 <td>4</td>
+<td>5</td>
+<td>1</td>
+<td>3</td>
+<td>2</td>
+<td>6</td>
+<td>1</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
+<td>3</td>
+<td>2</td>
+<td>2</td>
 <td>6</td>
-<td>4</td>
+<td>2</td>
+<td>3</td>
 <td>5</td>
-<td>1</td>
-<td>2</td>
-<td>2</td>
-<td>1</td>
 <td>4</td>
 <td>1</td>
-<td>6</td>
+<td>4</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
+<td>1</td>
 <td>6</td>
 <td>3</td>
-<td>5</td>
-<td>6</td>
-<td>3</td>
-<td>5</td>
 <td>2</td>
-<td>6</td>
-<td>6</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
 <td>3</td>
 </tr>
 </tbody>
@@ -547,7 +550,7 @@ ale66
 <section class="slide level2">
 
 <p>Up to 10 colors are assigned automatically</p>
-<div id="27f05d5a" class="cell" data-execution_count="10">
+<div id="954b1a92" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-label="1"></a>averages <span class="op">=</span> df.expanding().mean()</span>
 <span id="cb12-2"><a href="" aria-label="2"></a></span>
 <span id="cb12-3"><a href="" aria-label="3"></a>ax <span class="op">=</span> averages.plot(legend<span class="op">=</span><span class="va">False</span>, xlabel<span class="op">=</span><span class="st">"Number of rolls"</span>, ylabel<span class="op">=</span><span class="st">"Average thus far"</span>)</span>
