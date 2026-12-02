@@ -4,8 +4,10 @@ author: 'ale66'
 format: 
   revealjs:
     footer: '[github.com/ale66/learn-coding](https://github.com/ale66/learn-coding)&nbsp;&nbsp;&nbsp;'
-    theme: [moon]
+    theme: [beige]
     preview-links: auto
+    link-external-newwindow: true
+    slide-number: c/t
     chalkboard: 
       boardmarker-width: 2
 from: markdown+emoji
@@ -16,10 +18,10 @@ execute:
 ## This unit
 
 1. Introduction to Database Management systems
-   - Some theory on databases
+   - some background on databases
   
 2. Introduction to SQL and SQL by Python
-   - Introduction to structured vs. unstructured data, relational databases
+   - structured vs. unstructured data, relational databases
 
 ::: {.fragment}
 ```sql
@@ -72,7 +74,7 @@ AND Olives = 'Black'
 - Fields (column titles) easy to manage using constraints
 - To interact with RDBMS we use the Structured Query Language (SQL)
   - Extract and manipulate data based on queries
-  - The top programming language by mentions in job adverts for technical positions [IEEE Spectrum, Aug. 2023]
+  - top programming lang. by mentions in job adverts for technical positions [IEEE Spectrum, Aug. 2023]
 
 ## In detail … Unstructured data
 
@@ -92,7 +94,7 @@ AND Olives = 'Black'
 
 ## Semi-structured data
 
-> Semi-structured data is a form of structured data that does not obey the formal structure of data models associated with relational databases or other forms of data tables, but nonetheless contains tags or other markers to separate semantic elements and enforce hierarchies of records and fields within the data. [Wikipedia]
+> [...] a form of structured data that does not obey the formal structure of data models associated with relational databases or other forms of data tables, but nonetheless contains tags or other markers to separate semantic elements and enforce hierarchies of records and fields within the data.
 
 **Examples:**
 
@@ -167,14 +169,11 @@ Source: [Wikipedia](https://en.wikipedia.org/wiki/JSON)
 :::
 :::
 
-## Table characteristics
+## A table includes *keys*
 
-**A table includes attributes:**
+**Primary Key (PK):** An attribute that uniquely identifies any given entity (row of record)
 
-**Keys**
-
-- **Primary Key (PK):** An attribute that uniquely identifies any given entity (row of record)
-- Keys are used in all systems: Passport ID, NINO, NHS Number
+Keys are used in all systems: Passport ID, NINO, NHS Number
 
 **Key characteristics:**
 
@@ -184,9 +183,14 @@ Source: [Wikipedia](https://en.wikipedia.org/wiki/JSON)
 - Very useful when you create relationships between tables
 - Helps to avoid redundancy (records that are repeated)
 
+---
+
 ## What is a data model (schema)?
 
 > A data model (or datamodel) is an abstract model that organizes elements of data and standardizes how they relate to one another and to the properties of real-world entities.
+
+
+---
 
 ## What is wrong with the following dataset?
 

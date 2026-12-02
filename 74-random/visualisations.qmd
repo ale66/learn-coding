@@ -1,0 +1,149 @@
+---
+title: 'Learn Coding'
+author: 'ale66'
+format: 
+  revealjs:
+    footer: '[github.com/ale66/learn-coding](https://github.com/ale66/learn-coding)&nbsp;&nbsp;&nbsp;'
+    theme: [beige]
+    preview-links: auto
+    link-external-newwindow: true
+    slide-number: c/t
+    chalkboard: 
+      boardmarker-width: 2
+from: markdown+emoji
+execute:
+  echo: true
+---
+
+# The Law of Large Numbers
+
+## Goals
+
+A short refresher from Stats, then 
+
+- hands-on work on benchmarking and visualising in Python
+
+- deploy Python modules such as `Random`, `Matplotlib`, `Numpy` and `Pandas`
+
+---
+
+## Refresher
+
+Consider the experiment of trowing a fair die.
+
+**average:** calculated over realised values
+
+```{python}
+mysamples = [3, 1, 4, 2, 2, 6]
+
+l = len(mysamples)
+
+if l>0:
+    myaverage = sum(mysamples) / l
+    print(myaverage)
+```
+
+---
+
+The **true mean** is calculated *in principle* by looking at all potential outcomes of an experiment:
+
+$\mu = \frac{1+2+3+4+5+6}{6} = 3.5$
+
+---
+
+## The Law of Large Numbers
+
+Repeat the same random experiment many times and keep the **average** of the results.
+
+> The more repetitions, the closer the average gets to the **true mean** $\mu$.
+
+. . .
+
+Let's verify the law for Python's random dice, with visualisation.
+
+---
+
+## i) Die rolls with a running average
+
+Roll a die
+
+`roll = random.randint(1, 6)`
+
+. . .
+
+Add the new value to an accumulator
+
+`total_so_far += roll`
+
+. . .
+
+calculate the average of the first `i` rolls 
+
+`average_so_far = total_so_far / i`
+
+keep every running average in a list
+
+---
+
+```{python}
+#| echo: true
+import random
+
+N = 1000
+mu = 3.5
+
+total_so_far = 0
+
+averages = []
+
+for i in range(N):
+    roll = random.randint(1, 6)
+    total_so_far +=  roll
+    averages.append(total_so_far / (i+1))
+```
+
+. . .
+
+```{python}
+print(averages[0], averages[99], averages[999])
+```
+
+---
+
+## ii) Visualisation
+
+```{python}
+#| echo: true
+import matplotlib.pyplot as plt
+
+plt.plot(averages)
+plt.axhline(mu, color="red")
+plt.xlabel("number of rolls")
+plt.ylabel("average")
+plt.show()
+```
+
+---
+
+## iii) For reference: Numpy + Pandas {.smaller}
+
+```{python}
+#| echo: true
+import numpy as np
+import pandas as pd
+
+rolls = np.random.randint(1, 7, size=N) # integers in [1, 7)
+
+df = pd.DataFrame({"roll": rolls})
+
+df.head()
+```
+
+---
+
+```{python}
+#| echo: true
+df["average"] = df["roll"].expanding().mean() #  computes the running average in one step!
+
+df["average"].plot(xlabel="Number of rolls", ylabel="Average thus far")
+```
