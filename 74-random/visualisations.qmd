@@ -147,3 +147,94 @@ df["average"] = df["roll"].expanding().mean() #  computes the running average in
 
 df["average"].plot(xlabel="Number of rolls", ylabel="Average thus far")
 ```
+
+
+# Experiments with a probabilistic aspect
+
+---
+
+A second-level application of the LLN law:
+
+- a *run* consists of `N` experiments
+
+- execute a fixed number `K` of runs
+
+- take the resulting *average-of-averages*
+
+---
+
+## Pure Python: a list-of-lists approach
+
+```{python}
+#| echo: true
+import random
+
+K = 10
+N = 1000
+mu = 3.5
+
+experiments = []
+
+for _ in range(K):
+    # same as before
+    total_so_far = 0
+    averages = []
+    for i in range(N):
+        roll = random.randint(1, 6)
+        total_so_far +=  roll
+        averages.append(total_so_far / (i+1))
+
+    experiments.append(averages)
+```
+
+---
+
+```{python}
+#| echo: true
+import matplotlib.pyplot as plt
+
+for run in experiments:
+    plt.plot(run)
+
+plt.axhline(mu, color="red", linestyle="--")
+plt.xlabel("Number of rolls")
+plt.ylabel("Average thus far")
+plt.show()
+```
+
+---
+
+## For reference: the Numpy+Pandas version
+
+```{python}
+#| echo: true
+import numpy as np
+import pandas as pd
+
+all_runs = np.random.randint(1, 7, size=(N, K)) # one run per column
+
+df = pd.DataFrame(all_runs, columns=[f"Run {k+1}" for k in range(K)]) # col. labels
+
+df.head(3)
+```
+
+---
+
+Up to 10 colors are assigned automatically
+
+```{python}
+#| echo: true
+
+averages = df.expanding().mean()
+
+ax = averages.plot(legend=False, xlabel="Number of rolls", ylabel="Average thus far")
+
+ax.axhline(mu, color="red", linestyle="--")
+ax.plot()
+```
+
+
+
+
+
+
